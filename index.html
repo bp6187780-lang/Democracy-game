@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Democracy Survival Arena</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- REGISTRATION SCREEN -->
+    <div id="registration-screen" class="screen active">
+        <div class="reg-bg-grid"></div>
+        <div class="reg-particles" id="reg-particles"></div>
+        
+        <div class="reg-container">
+            <div class="title-section">
+                <div class="title-glow"></div>
+                <h1 class="game-title">
+                    <span class="title-line title-line-1">DEMOCRACY</span>
+                    <span class="title-line title-line-2">SURVIVAL</span>
+                    <span class="title-line title-line-3">ARENA</span>
+                </h1>
+                <div class="title-subtitle">THE FUTURE OF GOVERNANCE</div>
+                <div class="title-divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-icon"><i class="fas fa-landmark"></i></span>
+                    <span class="divider-line"></span>
+                </div>
+            </div>
+
+            <div class="reg-form">
+                <div class="player-count-section">
+                    <label class="form-label">SELECT PLAYERS</label>
+                    <div class="player-count-buttons">
+                        <button class="count-btn" data-count="2">2</button>
+                        <button class="count-btn active" data-count="3">3</button>
+                        <button class="count-btn" data-count="4">4</button>
+                    </div>
+                </div>
+
+                <div class="player-inputs" id="player-inputs">
+                    <div class="player-input-row" data-player="1">
+                        <div class="player-color-dot" style="--dot-color: #00f0ff"></div>
+                        <input type="text" class="player-name-input" placeholder="Player 1 Name" maxlength="12" value="Player 1">
+                    </div>
+                    <div class="player-input-row" data-player="2">
+                        <div class="player-color-dot" style="--dot-color: #ff006e"></div>
+                        <input type="text" class="player-name-input" placeholder="Player 2 Name" maxlength="12" value="Player 2">
+                    </div>
+                    <div class="player-input-row" data-player="3">
+                        <div class="player-color-dot" style="--dot-color: #ffbe0b"></div>
+                        <input type="text" class="player-name-input" placeholder="Player 3 Name" maxlength="12" value="Player 3">
+                    </div>
+                    <div class="player-input-row hidden" data-player="4">
+                        <div class="player-color-dot" style="--dot-color: #8338ec"></div>
+                        <input type="text" class="player-name-input" placeholder="Player 4 Name" maxlength="12" value="Player 4">
+                    </div>
+                </div>
+
+                <button class="start-btn" id="start-btn">
+                    <span class="btn-text">START GAME</span>
+                    <span class="btn-glow"></span>
+                    <span class="btn-border"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="game-screen" class="screen">
+        <!-- Three.js Canvas Container -->
+        <div id="game-canvas-container"></div>
+
+        <!-- Top HUD -->
+        <div class="hud-top">
+            <div class="hud-title">DEMOCRACY SURVIVAL ARENA</div>
+        </div>
+
+        <!-- Player Panel -->
+        <div class="hud-players" id="hud-players"></div>
+
+        <!-- Turn Indicator -->
+        <div class="turn-indicator" id="turn-indicator">
+            <div class="turn-label">CURRENT TURN</div>
+            <div class="turn-name" id="turn-name">Player 1</div>
+        </div>
+
+        <!-- Dice Area -->
+        <div class="dice-area" id="dice-area">
+            <div class="dice-display" id="dice-display">
+                <div class="dice-face" id="dice-face">?</div>
+            </div>
+            <button class="roll-btn" id="roll-btn">
+                <i class="fas fa-dice"></i>
+                <span>ROLL DICE</span>
+            </button>
+        </div>
+
+        <!-- Notification -->
+        <div class="notification" id="notification">
+            <div class="notif-icon"><i class="fas fa-info-circle"></i></div>
+            <div class="notif-text" id="notif-text"></div>
+        </div>
+
+        <!-- Win Screen Overlay -->
+        <div class="win-overlay" id="win-overlay">
+            <div class="win-content">
+                <div class="win-particles"></div>
+                <div class="win-icon"><i class="fas fa-crown"></i></div>
+                <h2 class="win-title">VICTORY!</h2>
+                <p class="win-player" id="win-player-name">Player 1</p>
+                <p class="win-subtitle">has reached the Democracy Core!</p>
+                <div class="win-scores" id="win-scores"></div>
+                <button class="restart-btn" id="restart-btn">
+                    <i class="fas fa-redo"></i> PLAY AGAIN
+                </button>
+            </div>
+        </div>
+
+        <!-- Hex Info Tooltip -->
+        <div class="hex-tooltip" id="hex-tooltip"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/board.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/dice.js"></script>
+    <script src="js/players.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
